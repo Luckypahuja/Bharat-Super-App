@@ -174,56 +174,105 @@
 
 import Link from "next/link";
 
+const features = [
+  {
+    emoji: "\u{1fa7a}",
+    title: "Health",
+    description: "Symptoms, Emergency Help, Risk Analysis",
+    link: "/health",
+  },
+  {
+    emoji: "\u{1f686}",
+    title: "Travel Buddy",
+    description: "Transport & Hotel Comparison",
+    link: "/travel",
+  },
+  {
+    emoji: "\u{1f96c}",
+    title: "Market Buddy",
+    description: "Fruit & Vegetable Prices",
+    link: "/market",
+  },
+  {
+    emoji: "\u{1f957}",
+    title: "Diet Buddy",
+    description: "Weight Gain/Loss Plans",
+    link: "/diet",
+  },
+  {
+    emoji: "\u{1f680}",
+    title: "Startup Buddy",
+    description: "BRD, Market Research, Competitor Analysis",
+    link: "/startup",
+  },
+];
+
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black text-white p-10">
+    <main className="min-h-screen bg-[#f7f8f5]">
 
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto px-8 py-20">
 
-        <h1 className="text-6xl font-bold text-center">
-          Bharat Super App
-        </h1>
+        <div className="text-center">
 
-        <p className="text-center text-zinc-400 mt-4">
-          One AI Platform for Business, Health, Diet, Markets and Travel
-        </p>
+          <p className="text-teal-500 font-semibold tracking-widest uppercase">
+            Bharat Super App
+          </p>
 
-        <div className="grid md:grid-cols-3 gap-6 mt-12">
+          <h1 className="text-6xl font-bold text-slate-900 mt-4">
+            One AI Platform For Everyday Life
+          </h1>
 
-          <Link href="/startup">
-            <div className="bg-zinc-900 p-6 rounded-3xl">
-              <h2>🚀 Startup Buddy</h2>
-              <p>BRD, Market Research, Competitor Analysis</p>
-            </div>
-          </Link>
+          <p className="text-slate-500 text-xl mt-6 max-w-4xl mx-auto">
+            Business Planning, Health Assistance,
+            Emergency Support, Diet Guidance,
+            Market Intelligence and Travel Support -
+            all powered by AI.
+          </p>
 
-          <Link href="/health">
-            <div className="bg-zinc-900 p-6 rounded-3xl">
-              <h2>🩺 Health Assistant</h2>
-              <p>Symptoms, First Aid, Risk Analysis</p>
-            </div>
-          </Link>
+        </div>
 
-          <Link href="/diet">
-            <div className="bg-zinc-900 p-6 rounded-3xl">
-              <h2>🥗 Diet Buddy</h2>
-              <p>Weight Gain/Loss Plans</p>
-            </div>
-          </Link>
+        <div className="grid md:grid-cols-3 gap-8 mt-20">
 
-          <Link href="/market">
-            <div className="bg-zinc-900 p-6 rounded-3xl">
-              <h2>🥬 Market Buddy</h2>
-              <p>Fruit & Vegetable Prices</p>
-            </div>
-          </Link>
+          {features.map((item) => (
+            <Link key={item.title} href={item.link}>
 
-          <Link href="/travel">
-            <div className="bg-zinc-900 p-6 rounded-3xl">
-              <h2>🚆 Travel Buddy</h2>
-              <p>Transport & Hotel Comparison</p>
-            </div>
-          </Link>
+              <div
+                className="
+                bg-white
+                rounded-3xl
+                p-8
+                border
+                border-teal-100
+                shadow-md
+                hover:shadow-2xl
+                hover:-translate-y-2
+                transition-all
+                duration-300
+                cursor-pointer
+                h-full
+              "
+              >
+                <div className="text-5xl">
+                  {item.emoji}
+                </div>
+
+                <h2 className="text-2xl font-bold text-slate-900 mt-5">
+                  {item.title}
+                </h2>
+
+                <p className="text-slate-500 mt-3">
+                  {item.description}
+                </p>
+
+                <div className="mt-6 text-teal-600 font-semibold">
+                  Explore
+                </div>
+
+              </div>
+
+            </Link>
+          ))}
 
         </div>
 
